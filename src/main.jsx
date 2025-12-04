@@ -17,7 +17,12 @@ function MyForm() {
 
     if (!name) newErrors.name = "Name is required";
     if (!email) newErrors.email = "Email is required";
-    if (!phone) newErrors.phone = "Phone number is required";
+   // Phone validation
+    if (!phone) {
+      newErrors.phone = "Phone number is required";
+    } else if (!/^[0-9]{10}$/.test(phone)) {
+      newErrors.phone = "Phone number must be 10 digits";
+    }
     if (!address) newErrors.address = "Address is required";
     if (!message) newErrors.message = "Message is required";
 
